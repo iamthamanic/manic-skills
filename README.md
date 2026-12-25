@@ -119,6 +119,10 @@ Vollständige Tabelle aller Skills. **Basis**: ECC (Quality-Gate-Suite), Ponytai
 | `@app-retention-engineering` | App-Retention (D1/D7/D30), Churn-Risiko, personalisierte Erinnerungen, Datenschutz und Holdout-Experimente | ✅ | ✅ | ✅ | ✅ |
 | `@presentation-from-chat` | Chat/Notizen → presentation-ready Deck-Spec | ✅ | ✅ | ✅ | ✅ |
 | `@generate-german-traffic-safety-images` | Plausible deutsche Halteverbots-/Verkehrssicherungsbilder | ⚠️ | ⚠️ | ⚠️ | ⚠️ |
+| `@storypipe-produce` | Deterministische StoryPipe-0.9.0-Episoden (`cartoon`/`splitscreen`), Validierung, Fonts/Cache & visuelle QA | ✅ | ✅ | ✅ | ✅ |
+| `@storypipe-podclip` | Podcast/TTRPG-Video → Short über `storypipe clip` (`podclip`-Bridge) inkl. `source_edit` & Splitscreen-Export | ✅ | ✅ | ✅ | ✅ |
+| `@storypipe-assets` | SVG-/PNG-Rigs, Chroma-Key-Sprites, Turnaround-Lateralität (Paket 10/11) & Registry-Freigaberegeln | ✅ | ✅ | ✅ | ✅ |
+| `@storypipe-hand-gates` | Fail-closed G00–G07-3D-Hand-Pipeline, GrokBot-Review-ZIPs & Gate-Integrität | ✅ | ✅ | ✅ | ✅ |
 
 **Legende:** ✅ voll kompatibel · ⚠️ funktionsfähig mit Einschränkung (Subagent-Abhängigkeit, Cursor-Pfad, oder `disable-model-invocation` ignoriert) — siehe [`docs/TOOL-COMPATIBILITY.md`](docs/TOOL-COMPATIBILITY.md).
 
@@ -145,6 +149,7 @@ Siehe [`docs/PIPELINE.md`](docs/PIPELINE.md) für die detaillierte Phasen-Beschr
 | **ECC** | `audit-changes`, `ecc-check`, `ecc-runner`, `ecc-runner-loop`, `feature-intake`, `issue-contract`, `test-gate`, `composition-gate`, `pingpong-solution`, `implement`, `foundations`, `verify-ticket`, `verify-ui`, `review-ticket`, `commit-pr-safe`, `commit-push-safe`, `pr-merge-safe`, `verification-loop`, `ecccheck` (deprecated), `prepare-deploy-pr` (deprecated) | Engineering-Disziplin-Suite: Fast-Lane-Audit, deterministische Checks, Hop-Ketten-Gate, kanonisches Issue-Template, Acceptance-Verträge, Code-Review-Gate, AgentShield, sicheres Ship. Pro-Projekt-Konfiguration in `.qa/project.yaml`, `.qa/runner-profile.yaml`, `AGENTS.md`. |
 | **Ponytail** | `ponytail`, `ponytail-review`, `ponytail-audit`, `ponytail-debt`, `ponytail-gain`, `ponytail-help` | YAGNI/Minimalismus-Werkzeuge: lazy-senior-dev-Modus, Over-Engineering-Review, Repo-Audit, Debt-Tracking, Impact-Scoreboard. |
 | **Standalone** | `project-setup`, `mine-stars`, `search-first`, `documentation-lookup`, `security-review`, `strategic-compact`, `save-prompts-inject`, `debug`, `test-performance-speed`, `mobile-performance-audit`, `ui-ux-craft`, `ux-design-laws`, `frontend-design`, `design-taste-frontend`, `web-design-guidelines` | Unabhängige Einzel-Skills; UI-Craft/Perf/Debug werden von `@ecc-runner` / `@implement` signal-gesteuert angehängt (kein Default-Merge-Gate). |
+| **StoryPipe** | `storypipe-produce`, `storypipe-podclip`, `storypipe-assets`, `storypipe-hand-gates` | Deterministische 2D/Hybrid-Video-Produktionspipeline (StoryPipe 0.9.0 + `storypipe clip`-Bridge zu `podclip`, Asset-Hygiene, G00–G07 Hand-Gates). |
 
 ## Verzeichnisstruktur
 
