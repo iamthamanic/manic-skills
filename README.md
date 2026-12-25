@@ -1,10 +1,10 @@
 # Manic Skills
 
-Persönliche Agent-Skills für **Cursor**, **Windsurf**, **pi.dev** und **Claude Code** — maschinenlokal gespiegelt via Git. Portabel, account-unabhängig. Klone das Repo, führe `scripts/install.sh` aus, und alle Skills sind auf der neuen Maschine aktiv.
+Persönliche Agent-Skills für **Cursor**, **Windsurf**, **pi.dev**, **Claude Code** und **Antigravity** — maschinenlokal gespiegelt via Git. Portabel, account-unabhängig. Klone das Repo, führe `scripts/install.sh` aus, und alle Skills sind auf der neuen Maschine aktiv.
 
 ## Was sind Skills?
 
-Skills folgen dem **Agent Skills Standard** (offen seit Dezember 2025 von Anthropic). Das Format ist für alle vier Tools identisch: `SKILL.md` mit YAML-Frontmatter (`name`, `description`) und Markdown-Body. Sie werden vom Model automatisch geladen, wenn die User-Anfrage zur `description` passt (progressive disclosure), oder manuell via `@skill-name` (Cursor/Windsurf) bzw. `/skill:name` (pi.dev/Claude Code) aufgerufen.
+Skills folgen dem **Agent Skills Standard** (offen seit Dezember 2025 von Anthropic). Das Format ist für alle Tools identisch: `SKILL.md` mit YAML-Frontmatter (`name`, `description`) und Markdown-Body. Sie werden vom Model automatisch geladen, wenn die User-Anfrage zur `description` passt (progressive disclosure), oder manuell via `@skill-name` (Cursor/Windsurf) bzw. `/skill:name` (pi.dev/Claude Code) aufgerufen.
 
 | Tool | Global (maschinenlokal) | Workspace (projektlokal) | Invocation |
 |------|-------------------------|--------------------------|------------|
@@ -12,6 +12,7 @@ Skills folgen dem **Agent Skills Standard** (offen seit Dezember 2025 von Anthro
 | Windsurf | `~/.codeium/windsurf/skills/<name>/` | `<workspace>/.windsurf/skills/` | `@skill-name` |
 | pi.dev | `~/.pi/agent/skills/<name>/` oder `~/.agents/skills/` | `<workspace>/.pi/skills/` oder `<workspace>/.agents/skills/` | `/skill:name` |
 | Claude Code | `~/.claude/skills/<name>/` | `<workspace>/.claude/skills/` | `/skill-name` |
+| Antigravity | `~/.agents/skills/<name>/` (sekundär `~/.gemini/config/skills/`) | `<workspace>/.agents/skills/` | Auto-Discovery (progressive disclosure) |
 
 Frontmatter-Felder, die nur einzelne Tools kennen (`disable-model-invocation`, `argument-hint`, `context: fork`, `compatibility`), werden von den anderen Tools ignoriert — sie stören nicht. Details in [`docs/TOOL-COMPATIBILITY.md`](docs/TOOL-COMPATIBILITY.md).
 
@@ -47,7 +48,14 @@ git clone https://github.com/iamthamanic/manic-skills ~/repos/manic-skills
 bash ~/repos/manic-skills/scripts/install.sh --claude
 ```
 
-**Alle vier Tools parallel:**
+**Antigravity:**
+
+```bash
+git clone https://github.com/iamthamanic/manic-skills ~/repos/manic-skills
+bash ~/repos/manic-skills/scripts/install.sh --antigravity
+```
+
+**Alle Provider parallel (inkl. ChatGPT-Export):**
 
 ```bash
 git clone https://github.com/iamthamanic/manic-skills ~/repos/manic-skills
@@ -179,7 +187,7 @@ Weil `install.sh` Symlinks anlegt, editierst du automatisch die Repo-Dateien, we
 
 - `~/.cursor/skills-cursor/` — offizielle Cursor-Skills (synced von Cursor selbst)
 - `~/.codex/skills/` — Codex-CLI, anderes Tool
-- `~/.agents/skills/` — anderes Agent-Harness (pi.dev lädt diese aber auch)
+- Nicht-Repo-Skills in `~/.agents/skills/` (fremde/maschinenlokale Skills bleiben unberührt; `install.sh --antigravity` legt nur Symlinks für die Skills dieses Repos in `~/.agents/skills/` an)
 - projektlokale Skills in `<workspace>/.cursor/skills/`, `<workspace>/.windsurf/skills/`, `<workspace>/.pi/skills/`, `<workspace>/.claude/skills/`, `<workspace>/.agents/skills/` (reisen mit dem jeweiligen Projekt-Repo)
 
 ## Lizenz

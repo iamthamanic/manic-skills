@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # sync.sh — bidirektionaler Sync zwischen Tool-Skill-Verzeichnissen und dem Repo
-# Supports: Cursor, Windsurf, pi.dev, Claude Code
+# Supports: Cursor, Windsurf, pi.dev, Claude Code, Antigravity
 #
 # Usage:
 #   bash scripts/sync.sh pull                  # ~/.cursor/skills/ → repo (default, Cursor)
@@ -8,10 +8,12 @@
 #   bash scripts/sync.sh pull --windsurf        # ~/.codeium/windsurf/skills/ → repo
 #   bash scripts/sync.sh pull --pi              # ~/.pi/agent/skills/ → repo
 #   bash scripts/sync.sh pull --claude          # ~/.claude/skills/ → repo
+#   bash scripts/sync.sh pull --antigravity     # ~/.agents/skills/ → repo
 #   bash scripts/sync.sh push                   # repo → ~/.cursor/skills/ (default, Cursor)
 #   bash scripts/sync.sh push --windsurf        # repo → ~/.codeium/windsurf/skills/
 #   bash scripts/sync.sh push --pi              # repo → ~/.pi/agent/skills/
 #   bash scripts/sync.sh push --claude          # repo → ~/.claude/skills/
+#   bash scripts/sync.sh push --antigravity     # repo → ~/.agents/skills/
 set -euo pipefail
 
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
@@ -20,11 +22,12 @@ DIRECTION="${1:-pull}"
 TOOL="${2:---cursor}"
 
 case "$TOOL" in
-  --cursor)   SOURCE="$HOME/.cursor/skills" ;;
-  --windsurf) SOURCE="$HOME/.codeium/windsurf/skills" ;;
-  --pi)       SOURCE="$HOME/.pi/agent/skills" ;;
-  --claude)   SOURCE="$HOME/.claude/skills" ;;
-  *) echo "Unknown tool: $TOOL"; echo "Usage: bash scripts/sync.sh [pull|push] [--cursor|--windsurf|--pi|--claude]"; exit 1 ;;
+  --cursor)      SOURCE="$HOME/.cursor/skills" ;;
+  --windsurf)    SOURCE="$HOME/.codeium/windsurf/skills" ;;
+  --pi)          SOURCE="$HOME/.pi/agent/skills" ;;
+  --claude)      SOURCE="$HOME/.claude/skills" ;;
+  --antigravity) SOURCE="$HOME/.agents/skills" ;;
+  *) echo "Unknown tool: $TOOL"; echo "Usage: bash scripts/sync.sh [pull|push] [--cursor|--windsurf|--pi|--claude|--antigravity]"; exit 1 ;;
 esac
 
 if [[ ! -d "$SOURCE" ]]; then
@@ -71,12 +74,13 @@ elif [[ "$DIRECTION" == "push" ]]; then
   echo "Done. Pushed $count skills from $REPO/skills/ → $SOURCE"
 
 else
-  echo "Usage: bash scripts/sync.sh [pull|push] [--cursor|--windsurf|--pi|--claude]"
+  echo "Usage: bash scripts/sync.sh [pull|push] [--cursor|--windsurf|--pi|--claude|--antigravity]"
   echo "  pull (default): tool skills dir → repo"
   echo "  push:           repo → tool skills dir"
   echo "  --cursor (default):  ~/.cursor/skills/"
   echo "  --windsurf:          ~/.codeium/windsurf/skills/"
   echo "  --pi:                ~/.pi/agent/skills/"
   echo "  --claude:            ~/.claude/skills/"
+  echo "  --antigravity:       ~/.agents/skills/"
   exit 1
 fi

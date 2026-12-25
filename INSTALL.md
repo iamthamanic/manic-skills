@@ -1,6 +1,6 @@
 # Installation
 
-Skills funktionieren in **Cursor**, **Windsurf**, **pi.dev**, **Claude Code** und **ChatGPT**. Die ersten vier Provider laden Skills aus lokalen Verzeichnissen; ChatGPT bekommt upload-fertige ZIP-Pakete aus demselben `skills/`-Quellbaum.
+Skills funktionieren in **Cursor**, **Windsurf**, **pi.dev**, **Claude Code**, **Antigravity** und **ChatGPT**. Die ersten fünf Provider laden Skills aus lokalen Verzeichnissen; ChatGPT bekommt upload-fertige ZIP-Pakete aus demselben `skills/`-Quellbaum.
 
 ## Provider-Ziele
 
@@ -10,6 +10,7 @@ Skills funktionieren in **Cursor**, **Windsurf**, **pi.dev**, **Claude Code** un
 | Windsurf | Symlink | `~/.codeium/windsurf/skills/<name>/` |
 | pi.dev | Symlink | `~/.pi/agent/skills/<name>/` (auch `~/.agents/skills/`) |
 | Claude Code | Symlink | `~/.claude/skills/<name>/` |
+| Antigravity | Symlink | `~/.agents/skills/<name>/` (sekundär `~/.gemini/config/skills/`) |
 | ChatGPT | Export | `dist/chatgpt/<name>/skill.zip` |
 
 ChatGPT hat bewusst **kein erfundenes lokales Skill-Verzeichnis**. Der Provider-Adapter erzeugt stattdessen pro Skill ein validiertes Upload-Paket. Details: [`docs/CHATGPT.md`](docs/CHATGPT.md).
@@ -28,12 +29,13 @@ bash ~/repos/manic-skills/scripts/install.sh --cursor
 bash ~/repos/manic-skills/scripts/install.sh --windsurf
 bash ~/repos/manic-skills/scripts/install.sh --pi
 bash ~/repos/manic-skills/scripts/install.sh --claude
+bash ~/repos/manic-skills/scripts/install.sh --antigravity
 bash ~/repos/manic-skills/scripts/install.sh --chatgpt
 ```
 
 Ohne Argument installiert `install.sh` weiterhin nur in Cursor (rückwärtskompatibel).
 
-**Alle fünf Provider parallel:**
+**Alle sechs Provider parallel:**
 
 ```bash
 mkdir -p ~/repos
@@ -41,7 +43,7 @@ git clone https://github.com/iamthamanic/manic-skills ~/repos/manic-skills
 bash ~/repos/manic-skills/scripts/install.sh --all
 ```
 
-Für Cursor/Windsurf/pi.dev/Claude Code legt das Skript Symlinks an. Für ChatGPT erzeugt es:
+Für Cursor/Windsurf/pi.dev/Claude Code/Antigravity legt das Skript Symlinks an. Für ChatGPT erzeugt es:
 
 ```text
 dist/chatgpt/
@@ -100,6 +102,7 @@ Danach die aktualisierten ZIPs erneut in ChatGPT hochladen. Der Repo-Export kann
 ```bash
 bash ~/repos/manic-skills/scripts/install.sh --remove
 bash ~/repos/manic-skills/scripts/install.sh --remove --cursor
+bash ~/repos/manic-skills/scripts/install.sh --remove --antigravity
 bash ~/repos/manic-skills/scripts/install.sh --remove --chatgpt
 bash ~/repos/manic-skills/scripts/install.sh --remove --all
 ```
@@ -128,6 +131,10 @@ cp -R ~/repos/manic-skills/skills/* ~/.pi/agent/skills/
 # Claude Code
 mkdir -p ~/.claude/skills
 cp -R ~/repos/manic-skills/skills/* ~/.claude/skills/
+
+# Antigravity
+mkdir -p ~/.agents/skills
+cp -R ~/repos/manic-skills/skills/* ~/.agents/skills/
 ```
 
 Nachteil: Updates musst du manuell syncen. ChatGPT nutzt weiterhin den Exporter, nicht Copy/Symlink.
@@ -182,7 +189,7 @@ Oder um Skills aus anderen lokalen Tools zu nutzen:
 
 ## Voraussetzungen
 
-- Cursor, Windsurf, pi.dev und/oder Claude Code für die jeweiligen lokalen Provider
+- Cursor, Windsurf, pi.dev, Claude Code und/oder Antigravity für die jeweiligen lokalen Provider
 - Python 3 für den ChatGPT-Provider
 - Bash (macOS/Linux). Für Windows: Git Bash oder WSL.
 
@@ -195,7 +202,7 @@ bash ~/repos/manic-skills/scripts/verify.sh
 Prüft:
 
 - jeden Skill-Ordner auf `SKILL.md` + erforderliches Frontmatter,
-- Symlinks/Copy-Installationen der vier lokalen Provider,
+- Symlinks/Copy-Installationen der fünf lokalen Provider,
 - die Exportierbarkeit aller Skills für ChatGPT.
 
 ## Troubleshooting

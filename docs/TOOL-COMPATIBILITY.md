@@ -10,30 +10,31 @@ Skills in diesem Repo folgen dem **Agent Skills Standard** (offen seit Dezember 
 | **Windsurf** | `~/.codeium/windsurf/skills/<name>/SKILL.md` | `<workspace>/.windsurf/skills/<name>/SKILL.md` | ignoriert `disable-model-invocation` → auto-invoked |
 | **pi.dev** | `~/.pi/agent/skills/<name>/SKILL.md` oder `~/.agents/skills/<name>/SKILL.md` | `<workspace>/.pi/skills/<name>/SKILL.md` oder `<workspace>/.agents/skills/<name>/SKILL.md` | kennt `disable-model-invocation` ✓, `compatibility`, `metadata`, `allowed-tools` |
 | **Claude Code** | `~/.claude/skills/<name>/SKILL.md` | `<workspace>/.claude/skills/<name>/SKILL.md` | kennt `disable-model-invocation` ✓, `user-invocable`, `allowed-tools`, `context: fork`, `agent` |
+| **Antigravity** | `~/.agents/skills/<name>/SKILL.md` (sekundär `~/.gemini/config/skills/<name>/SKILL.md`) | `<workspace>/.agents/skills/<name>/SKILL.md` | lädt `name` + `description` (progressive disclosure), ignoriert unbekannte Felder |
 
 ## Format-Kompatibilität
 
-Alle vier Tools erwarten `SKILL.md` mit YAML-Frontmatter und Markdown-Body. Pflicht-Felder:
+Alle Tools erwarten `SKILL.md` mit YAML-Frontmatter und Markdown-Body. Pflicht-Felder:
 
-| Feld | Cursor | Windsurf | pi.dev | Claude Code | Status |
-|------|--------|----------|--------|------------|--------|
-| `name` | Pflicht | Pflicht | Pflicht | Pflicht | ✅ identisch |
-| `description` | Pflicht | Pflicht | Pflicht | Pflicht | ✅ identisch — Trigger in allen Tools |
-| `disable-model-invocation` | optional, respektiert | optional, **ignoriert** | optional, respektiert | optional, respektiert | ⚠️ Windsurf auto-invoked |
-| `argument-hint` | optional | **unbekannt** | **unbekannt** | optional | ⚠️ nur Cursor nutzt es |
-| `license` | optional | optional (Metadaten) | optional | optional | ✅ ignoriert, stört nicht |
-| `compatibility` | **unbekannt** | **unbekannt** | optional (max 500 chars) | **unbekannt** | pi.dev-spezifisch |
-| `metadata` | **unbekannt** | **unbekannt** | optional (key-value) | **unbekannt** | pi.dev-spezifisch |
-| `allowed-tools` | **unbekannt** | **unbekannt** | optional (experimental) | optional | pi.dev + Claude Code |
-| `user-invocable` | **unbekannt** | **unbekannt** | **unbekannt** | optional (`false` = hidden) | Claude Code-spezifisch |
-| `context` | **unbekannt** | **unbekannt** | **unbekannt** | optional (`fork` = subagent) | Claude Code-spezifisch |
-| `agent` | **unbekannt** | **unbekannt** | **unbekannt** | optional (subagent type) | Claude Code-spezifisch |
+| Feld | Cursor | Windsurf | pi.dev | Claude Code | Antigravity | Status |
+|------|--------|----------|--------|------------|-------------|--------|
+| `name` | Pflicht | Pflicht | Pflicht | Pflicht | Pflicht | ✅ identisch |
+| `description` | Pflicht | Pflicht | Pflicht | Pflicht | Pflicht | ✅ identisch — Trigger in allen Tools |
+| `disable-model-invocation` | optional, respektiert | optional, **ignoriert** | optional, respektiert | optional, respektiert | **unbekannt** (ignoriert) | ⚠️ Windsurf/Antigravity |
+| `argument-hint` | optional | **unbekannt** | **unbekannt** | optional | **unbekannt** | ⚠️ nur Cursor nutzt es |
+| `license` | optional | optional (Metadaten) | optional | optional | optional (ignoriert) | ✅ ignoriert, stört nicht |
+| `compatibility` | **unbekannt** | **unbekannt** | optional (max 500 chars) | **unbekannt** | **unbekannt** | pi.dev-spezifisch |
+| `metadata` | **unbekannt** | **unbekannt** | optional (key-value) | **unbekannt** | **unbekannt** | pi.dev-spezifisch |
+| `allowed-tools` | **unbekannt** | **unbekannt** | optional (experimental) | optional | **unbekannt** | pi.dev + Claude Code |
+| `user-invocable` | **unbekannt** | **unbekannt** | **unbekannt** | optional (`false` = hidden) | **unbekannt** | Claude Code-spezifisch |
+| `context` | **unbekannt** | **unbekannt** | **unbekannt** | optional (`fork` = subagent) | **unbekannt** | Claude Code-spezifisch |
+| `agent` | **unbekannt** | **unbekannt** | **unbekannt** | optional (subagent type) | **unbekannt** | Claude Code-spezifisch |
 
-**Wichtig:** Unbekannte Frontmatter-Felder werden von allen Tools ignoriert — sie stören nicht, sondern werden einfach übersprungen. Du kannst also Felder für Claude Code (`context: fork`) setzen, ohne Cursor/Windsurf/pi.dev zu beeinflussen.
+**Wichtig:** Unbekannte Frontmatter-Felder werden von allen Tools ignoriert — sie stören nicht, sondern werden einfach übersprungen. Du kannst also Felder für Claude Code (`context: fork`) setzen, ohne Cursor/Windsurf/pi.dev/Antigravity zu beeinflussen.
 
 ## Invocation-Kompatibilität
 
-Alle vier Tools unterstützen:
+Die Tools unterstützen:
 
 1. **Auto-Invocation** — das Model lädt den Skill automatisch, wenn die User-Anfrage zur `description` passt (progressive disclosure)
 2. **Manuelle Invocation** — User tippt `@skill-name` (Cursor, Windsurf) bzw. `/skill:name` (pi.dev, Claude Code)
@@ -44,6 +45,7 @@ Alle vier Tools unterstützen:
 | Windsurf | ✅ | `@skill-name` | ❌ nein (ignoriert, auto-invoked trotzdem) |
 | pi.dev | ✅ | `/skill:name` | ✅ ja |
 | Claude Code | ✅ | `/skill-name` | ✅ ja |
+| Antigravity | ✅ | — (progressive disclosure über `description`) | ❌ nein (unbekannt, ignoriert) |
 
 ## Skill-Kompatibilität im Detail
 

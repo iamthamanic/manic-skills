@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # verify.sh — validate shared skills, local provider installs, and ChatGPT exportability.
-# Supports: Cursor, Windsurf, pi.dev, Claude Code, ChatGPT
+# Supports: Cursor, Windsurf, pi.dev, Claude Code, Antigravity, ChatGPT
 set -euo pipefail
 
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
@@ -9,6 +9,7 @@ CURSOR_DIR="$HOME/.cursor/skills"
 WINDSURF_DIR="$HOME/.codeium/windsurf/skills"
 PI_DIR="$HOME/.pi/agent/skills"
 CLAUDE_DIR="$HOME/.claude/skills"
+ANTIGRAVITY_DIR="$HOME/.agents/skills"
 
 errors=0
 warnings=0
@@ -97,6 +98,7 @@ verify_tool "cursor" "$CURSOR_DIR"
 verify_tool "windsurf" "$WINDSURF_DIR"
 verify_tool "pi" "$PI_DIR"
 verify_tool "claude" "$CLAUDE_DIR"
+verify_tool "antigravity" "$ANTIGRAVITY_DIR"
 
 echo
 echo "=== Verifying ChatGPT provider exportability ==="
