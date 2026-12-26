@@ -1,6 +1,6 @@
 ---
 name: save-prompts-inject
-description: Saves reusable chat prompts to ~/.cursor/prompts/ as Markdown files and injects them into any Cursor conversation. Use when the user says save prompt, use prompt, inject prompt, list prompts, show prompt, delete prompt, or references a saved prompt by name. Works across all projects; optional per-repo overrides in <workspace>/.cursor/prompts/.
+description: Saves reusable chat prompts to ~/.cursor/prompts/ as Markdown files and injects them into any Cursor conversation. Use when the user says save prompt, use prompt, inject prompt, list prompts, show prompt, delete prompt, or references a saved prompt by name. Works across all projects; optional per-repo overrides in {workspace}/.cursor/prompts/.
 ---
 
 # Save Prompts and Inject (global)
